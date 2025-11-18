@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devo ou Não Clicar? Guia Prático contra Phishing e Golpes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Devo ou Não Clicar? Guia Prático contra Phishing e Golpes</h1>
+        <p class="sub">Proteja seus dados e aprenda a identificar golpes digitais.</p>
+    </header>
+
+    <section class="content">
+        <h2>O que é Phishing?</h2>
+        <p>
+            Phishing é uma técnica usada por criminosos para enganar usuários e roubar informações pessoais,
+            como senhas, dados bancários e documentos. Geralmente, esses golpes chegam por e-mail, WhatsApp,
+            SMS ou redes sociais.
+        </p>
+
+        <h2>Principais Tipos de Golpes</h2>
+
+        <h3>📌 Golpes por E-mail</h3>
+        <p>
+            O invasor envia mensagens falsas se passando por bancos, lojas ou serviços famosos. O objetivo é fazer você clicar em links maliciosos.
+        </p>
+
+        <h3>📌 Golpes por WhatsApp</h3>
+        <p>
+            Criminosos se passam por familiares ou empresas e tentam solicitar dinheiro ou códigos de segurança.
+        </p>
+
+        <h3>📌 Sites Falsos</h3>
+        <p>
+            Páginas idênticas às originais que coletam seus dados quando você tenta fazer login ou compras.
+        </p>
+
+        <h2>Riscos que Você Corre na Internet</h2>
+        <p>
+            • Roubo de identidade  
+            • Vazamento de dados pessoais (LGPD)  
+            • Perda de acesso a contas  
+            • Golpes financeiros  
+            • Instalação de vírus e malwares  
+        </p>
+
+        <h2>Como se Proteger?</h2>
+        <ul>
+            <li>Desconfie de mensagens com urgência exagerada.</li>
+            <li>Não clique em links desconhecidos.</li>
+            <li>Verifique o remetente antes de responder.</li>
+            <li>Ative a verificação em duas etapas.</li>
+            <li>Use senhas fortes e diferentes para cada conta.</li>
+        </ul>
+    </section>
+
+    <section class="quiz">
+        <h2>Quiz: Você Cairia em um Golpe?</h2>
+        <p>Responda e descubra!</p>
+
+        <form id="quiz-form">
+
+            <div class="question">
+                <p><strong>1. Você recebe uma mensagem dizendo “URGENTE! Atualize sua conta agora ou será bloqueada”. O que faz?</strong></p>
+                <label><input type="radio" name="q1" value="a"> Clico no link para resolver logo.</label><br>
+                <label><input type="radio" name="q1" value="b"> Verifico o remetente antes de clicar.</label>
+            </div>
+
+            <div class="question">
+                <p><strong>2. Uma loja famosa envia uma promoção irresistível, mas o link parece estranho. O que você faz?</strong></p>
+                <label><input type="radio" name="q2" value="a"> Aproveito a oferta sem pensar muito.</label><br>
+                <label><input type="radio" name="q2" value="b"> Pesquiso o site oficial antes de comprar.</label>
+            </div>
+
+            <div class="question">
+                <p><strong>3. Um amigo te pede um código de segurança enviado ao seu celular. Você:</strong></p>
+                <label><input type="radio" name="q3" value="a"> Envio o código rapidamente.</label><br>
+                <label><input type="radio" name="q3" value="b"> Ligo para ele para confirmar.</label>
+            </div>
+
+            <button type="button" onclick="verResultado()">Enviar Respostas</button>
+
+            <p id="resultado"></p>
+        </form>
+    </section>
+
+    <script>
+        function verResultado() {
+            const respostasCorretas = ["b", "b", "b"];
+            let pontuacao = 0;
+
+            for (let i = 1; i <= 3; i++) {
+                const resposta = document.querySelector(`input[name="q${i}"]:checked`);
+                if (resposta && resposta.value === respostasCorretas[i-1]) {
+                    pontuacao++;
+                }
+            }
+
+            const resultado = document.getElementById("resultado");
+            if (pontuacao === 3) {
+                resultado.textContent = "Parabéns! Você está bem protegido contra golpes!";
+                resultado.style.color = "green";
+            } else if (pontuacao === 2) {
+                resultado.textContent = "Quase lá! Fique atenta aos sinais de golpe.";
+                resultado.style.color = "orange";
+            } else {
+                resultado.textContent = "⚠ Atenção! Você corre risco de cair em golpes. Reveja os cuidados!";
+                resultado.style.color = "red";
+            }
+        }
+    </script>
+
+</body>
+</html>
+
+</html>
